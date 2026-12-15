@@ -1,10 +1,5 @@
 package marinefish.model;
 
-/**
- * 鱼类资料对象。
- * 字段顺序固定为八列，网络和文件都用这个顺序。
- * 合同第 2 节：字段不能含 | 和换行，id 必填，体长可为 null。
- */
 public class Fish {
 
     private final String id;
@@ -18,7 +13,6 @@ public class Fish {
 
     public Fish(String id, String nameCn, String latin, String family,
                 String habitat, Double maxLengthCm, String note, String source) {
-
         checkField(id, "id", true);
         checkField(nameCn, "中文名", true);
         checkField(latin, "学名", false);
@@ -41,12 +35,9 @@ public class Fish {
         this.source = source == null ? "" : source;
     }
 
-    // 检查字段：必填、不能含竖线和换行
     private static void checkField(String value, String name, boolean mustHave) {
         if (value == null) {
-            if (mustHave) {
-                throw new IllegalArgumentException(name + "不能为空");
-            }
+            if (mustHave) throw new IllegalArgumentException(name + "不能为空");
             return;
         }
         if (mustHave && value.trim().isEmpty()) {
@@ -66,19 +57,16 @@ public class Fish {
     public String getNote() { return note; }
     public String getSource() { return source; }
 
-    // 转成八列字符串
     public String toColumns() {
         String length = (maxLengthCm == null) ? "" : maxLengthCm.toString();
         return id + "|" + nameCn + "|" + latin + "|" + family + "|"
                 + habitat + "|" + length + "|" + note + "|" + source;
     }
 
-    // 从八列字符串数组创建对象
     public static Fish fromColumns(String[] fields) {
         if (fields == null || fields.length != 8) {
             throw new IllegalArgumentException("必须正好是 8 列");
         }
-
         Double length = null;
         if (!fields[5].isEmpty()) {
             try {
@@ -87,7 +75,6 @@ public class Fish {
                 throw new IllegalArgumentException("体长不是数字: " + fields[5]);
             }
         }
-
         return new Fish(fields[0], fields[1], fields[2], fields[3],
                 fields[4], length, fields[6], fields[7]);
     }

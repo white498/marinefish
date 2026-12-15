@@ -7,28 +7,25 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 管理聊天长连接。
- * 普通请求连接问完就关；聊天广播通过长连接推送。
- */
 public class PushHub {
 
-    private final List<DataOutputStream> clients = new ArrayList<DataOutputStream>();
+    private final List<DataOutputStream> clients = new ArrayList<>();
 
     public synchronized void register(DataOutputStream out) {
         clients.add(out);
-        System.out.println("[PushHub] 新长连接，当前在线: " + clients.size());
+        System.out.println("[PushHub] 长连接注册，当前在线=" + clients.size());
     }
 
     public synchronized void unregister(DataOutputStream out) {
-        clients.remove(out);
-        System.out.println("[PushHub] 长连接断开，当前在线: " + clients.size());
+        if (clients.remove(out)) {
+            System.out.println("[PushHub] 长连接断开，当前在线=" + clients.size());
+        }
     }
 
     public void broadcast(String message) {
         List<DataOutputStream> copy;
         synchronized (this) {
-            copy = new ArrayList<DataOutputStream>(clients);
+            copy = new ArrayList<>(clients);
         }
 
         for (DataOutputStream out : copy) {
@@ -38,5 +35,6 @@ public class PushHub {
                 unregister(out);
             }
         }
+        System.out.println("[PushHub] 广播: " + message);
     }
 }

@@ -9,11 +9,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-/**
- * 服务端入口。
- * 用法：java marinefish.ServerMain [端口] [数据目录]
- * 默认端口 63042，默认目录 ./server-data
- */
 public class ServerMain {
 
     public static void main(String[] args) throws Exception {
@@ -29,7 +24,6 @@ public class ServerMain {
         }
 
         Path dataDir = Paths.get(directory);
-
         Files.createDirectories(dataDir);
 
         Path dataFile = dataDir.resolve("fish-data.txt");
